@@ -27,7 +27,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 
 <?php wp_head(); ?>
-<!-- rankinai-live-test-2026-12-17 -->
 </head>
 
 <body <?php body_class(); ?>>
