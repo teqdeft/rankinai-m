@@ -78,6 +78,17 @@ add_action( 'wp_head', function () {
 	echo '<link rel="apple-touch-icon" href="' . esc_url( asset( 'images/tile-forest-512.png' ) ) . '">' . "\n";
 } );
 
+/** Apollo website visitor tracker, on every page. */
+add_action( 'wp_head', function () {
+	echo <<<'APOLLO'
+<script>function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");
+o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,
+o.onload=function(){window.trackingFunctions.onLoad({appId:"692e8b414160c80021556a3f"})},
+document.head.appendChild(o)}initApollo();</script>
+
+APOLLO;
+}, 20 );
+
 /** Keep search engines out of every copy that is not the real site. The same
  *  switch as SITE_NOINDEX in the flat build, set per environment in
  *  wp-config.php as RANKINAI_NOINDEX. Missing counts as on. */
